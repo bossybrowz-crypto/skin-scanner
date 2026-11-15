@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Upload a selfie and get a free AI skin analysis from Bossy Browz LLC: scores for pores, wrinkles, redness, pigmentation and hydration, plus treatment suggestions. For California residents 18 and older.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free AI Skin Analysis | Smoove Skyn Report">
+<meta property="og:description" content="Upload a selfie and get a free AI skin analysis from Bossy Browz LLC: scores for pores, wrinkles, redness, pigmentation and hydration, plus treatment suggestions. For California residents 18 and older.">
+<meta name="twitter:card" content="summary">
+<title>Free AI Skin Analysis | Smoove Skyn Report</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: single centered column, sticky brand header, fixed Book Now bar, report sections stacked */
+:root{--bg:#fff;--card:#faf8f3;--ink:#111;--mute:#6b665c;--line:#e9e4d8;--acc:#b8912f;--acc-ink:#111;--acc-text:#86670f;--acc2:#f7f0dc;--chip:#f0ebde;--good-bg:#f6ecd0;--good:#7a5a10;--fair-bg:#ececec;--fair:#555;--low-bg:#fde7e5;--low:#c53a31;--font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0b0b;--card:#161513;--ink:#f6f1e4;--mute:#a59f8f;--line:#2c2a25;--acc:#d4af37;--acc-ink:#0b0b0b;--acc-text:#d4af37;--acc2:#241f10;--chip:#201e19;--good-bg:#2e2610;--good:#e6c76a;--fair-bg:#262626;--fair:#bbb;--low-bg:#3d1f1d;--low:#ff8f86;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0b0b;--card:#161513;--ink:#f6f1e4;--mute:#a59f8f;--line:#2c2a25;--acc:#d4af37;--acc-ink:#0b0b0b;--acc-text:#d4af37;--acc2:#241f10;--chip:#201e19;--good-bg:#2e2610;--good:#e6c76a;--fair-bg:#262626;--fair:#bbb;--low-bg:#3d1f1d;--low:#ff8f86;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;min-width:0}
+.brand svg{width:26px;height:26px;flex:none;stroke:var(--acc);fill:none;stroke-width:2;stroke-linecap:round}
+main{max-width:640px;margin:0 auto;padding-block:24px 150px}
+.center{text-align:center}
+a.btn{text-decoration:none}
+.badge{display:inline-flex;gap:8px;align-items:center;background:var(--acc2);color:var(--acc-text);border-radius:99px;padding:8px 18px;font-weight:500}
+h1{font-size:clamp(28px,8vw,36px);line-height:1.15;margin:16px 0 8px;font-weight:700;text-wrap:balance}
+h2{font-size:26px;margin:36px 0 12px;font-weight:700;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 20px}
+.btn{font:inherit;font-weight:600;border-radius:99px;padding:12px 22px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,.drop:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.sm{padding:9px 16px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:240px;border:2px dashed var(--line);border-radius:20px;cursor:pointer;text-align:center;padding:16px;margin-bottom:16px}
+.drop:hover{border-color:var(--acc)}
+.drop img{max-width:100%;max-height:300px;border-radius:14px}
+.photo{position:relative;border-radius:24px;overflow:hidden;background:#000;margin:20px 0}
+.photo img{display:block;width:100%;max-height:480px;object-fit:cover}
+.photo span{position:absolute;left:12px;bottom:12px;background:rgba(235,235,235,.88);color:#555;font-size:12px;letter-spacing:.08em;padding:6px 14px;border-radius:99px}
+.rings{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 8px}
+.ring{text-align:center;color:var(--mute);font-size:14px;min-width:0}
+.ring svg{width:100%;max-width:100px;display:block;margin:0 auto 6px}
+.ring text{fill:var(--ink);font:700 24px var(--font)}
+.sum{background:var(--acc2);border-color:var(--acc2)}
+.sum h3{margin:0 0 10px;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.sum p{margin:0 0 12px}.sum p:last-child{margin:0}
+.m{padding:18px 0;border-bottom:1px solid var(--line)}.m:first-child{padding-top:0}.m:last-child{border:0;padding-bottom:0}
+.mh{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px}
+.mh .d{width:14px;height:14px;border-radius:50%;flex:none}
+.mh .tag{margin-left:auto}
+.mh .s{min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+.tag{font-size:13px;font-weight:500;padding:3px 12px;border-radius:99px}
+.good{background:var(--good-bg);color:var(--good)}.fair{background:var(--fair-bg);color:var(--fair)}.low{background:var(--low-bg);color:var(--low)}
+.bar{height:8px;border-radius:9px;background:var(--line);margin:8px 0 10px 24px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px}
+.m p{margin:0 0 6px 24px;color:var(--mute)}
+.reg{margin:0 0 0 24px;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 18px}.reg b{color:var(--ink);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips span{background:var(--chip);padding:12px 20px;border-radius:14px;font-weight:500}
+.rec{display:flex;gap:16px;margin-bottom:16px}
+.rec.first{border-color:var(--acc)}
+.rec>div:last-child{min-width:0}
+.ic{flex:none;width:64px;height:64px;border-radius:16px;background:var(--acc2);display:grid;place-items:center}
+.ic svg{width:30px;height:30px;stroke:var(--acc);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rec h3{margin:0 0 4px;font-size:20px}.rec .t{color:var(--acc-text);margin:0 0 6px}.rec p{margin:0 0 14px;color:var(--mute)}
+@media (max-width:420px){.rec{flex-direction:column}}
+.end{text-align:center;margin-top:28px}.end h2{margin-top:0}
+.disc{font-size:13px;color:var(--mute);text-align:center;margin-top:22px}
+.bar-book{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:14px max(16px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--bg);border-top:1px solid var(--line)}
+.bar-book .btn{width:100%;max-width:640px;margin:0 auto;display:flex;padding:16px;font-size:18px}
+.finds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;min-width:0}
+.fh{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.fh .d{width:10px;height:10px;border-radius:50%;flex:none}
+.fv{font-size:32px;font-weight:700;line-height:1.15;margin:10px 0 6px;overflow-wrap:anywhere}
+.fc p{margin:0;color:var(--mute);font-size:14px}
+.scanview{border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line);max-width:360px;margin:0 auto 10px}
+.scanview canvas{display:block;width:100%;height:auto}
+.codebox{margin:0 auto 18px;max-width:420px}.codebox small{display:block;color:var(--mute);letter-spacing:.06em}.codebox b{font-size:28px;letter-spacing:.06em}
+.linkbtn{background:none;border:0;color:var(--mute);text-decoration:underline;font:inherit;cursor:pointer;padding:8px}
+.wide{width:100%;max-width:420px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:var(--mute);text-align:left;cursor:pointer}
+.consent input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--acc)}
+.legal{margin:0;font-size:13px;color:var(--mute);text-align:left}
+.legal a{color:var(--acc-text);text-decoration:underline}
+.err{color:var(--low);margin-top:12px}
+form{display:grid;gap:10px;margin-bottom:16px;text-align:left}
+input[type=text],input[type=email],input[type=tel]{font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));width:min(92vw,520px);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;z-index:11;font-size:14px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><span id="cn">Smoove Skyn Report</span></div>
+  <button class="btn sm" id="newscan" hidden type="button">↻ New Scan</button>
+</header>
+
+<main>
+  <section id="start" class="center">
+    <h1>Free AI Skin Analysis</h1>
+    <p class="sub">Upload a selfie and see your personalized skin report in seconds.</p>
+    <form id="lead" hidden>
+      <input id="ln" type="text" placeholder="Your name" autocomplete="name" aria-label="Your name">
+      <input id="le" type="email" placeholder="Email" autocomplete="email" aria-label="Email">
+      <input id="lp" type="tel" placeholder="Phone number" autocomplete="tel" aria-label="Phone number">
+      <label class="consent" for="lr"><input id="lr" type="checkbox"><span>I confirm that I am a California resident and am 18 or older. This scanner is offered only to California residents.</span></label>
+      <label class="consent" for="lc"><input id="lc" type="checkbox"><span id="ctext"></span></label>
+      <p class="legal">By continuing you agree to the <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms" target="_blank" rel="noopener">Terms</a>.</p>
+    </form>
+    <label class="drop" for="file">
+      <img id="prev" alt="Your selfie" hidden>
+      <div id="ph"><strong>Tap to upload or take a selfie</strong><br><span class="sub">Bare face, even daylight, facing the camera</span></div>
+    </label>
+    <input id="file" type="file" accept="image/*" hidden>
+    <p><button class="btn p" id="go" type="button" disabled>Analyze my skin</button></p>
+    <div id="msg" role="status"></div>
+    <p class="disc">Cosmetic analysis only, not a medical diagnosis. Your photo is used only to create this report.</p>
+  </section>
+
+  <section id="gate" class="center" hidden>
+    <div class="scanview"><canvas id="scan" aria-label="Skin analysis preview"></canvas></div>
+    <p class="sub" id="scanlbl">Analyzing…</p>
+    <h1>One Last Step!</h1>
+    <p class="sub">Text us to receive your personalized results and get expert recommendations.</p>
+    <div class="card codebox"><small>YOUR SCAN CODE</small><b id="code"></b></div>
+    <p><a class="btn p wide" id="textbtn" hidden>💬 Text Us to Get Your Results</a></p>
+    <p class="disc" id="texthint" hidden>A pre-filled message will open in your messaging app. Just hit send!</p>
+    <div class="card" id="smsfb" hidden style="max-width:420px;margin:0 auto 14px;text-align:left">
+      <p style="margin:0 0 6px;font-size:14px">Button didn’t open your messages? Text this message to <b id="smsnum"></b>:</p>
+      <p id="smsmsg" style="margin:0 0 12px;font-weight:600;user-select:all;overflow-wrap:anywhere"></p>
+      <button class="btn sm" id="copymsg" type="button">Copy message</button> <span id="copied" class="disc" style="margin:0 0 0 8px"></span>
+    </div>
+    <p><button class="linkbtn" id="skip" type="button">Skip and view results in browser instead</button></p>
+  </section>
+
+  <section id="res" hidden>
+    <div class="center">
+      <span class="badge">✓ Analysis Complete</span>
+      <h1>Your Skin Analysis</h1>
+      <p class="sub">Here is your personalized skin analysis</p>
+    </div>
+    <div class="photo"><img id="rimg" alt="Your photo"><span>CLINICAL IMAGING</span></div>
+    <h2 class="center" style="margin-top:8px">Skin Report</h2>
+    <div class="card"><div class="rings" id="rings"></div></div>
+    <div class="card sum" style="margin-top:20px"><h3>✦ Summary</h3><div id="sum"></div></div>
+    <h2>Detailed Breakdown</h2>
+    <div class="card" id="det"></div>
+    <div id="fsec" hidden>
+      <h2>Detailed Findings</h2>
+      <p class="sub">Estimated from your photo.</p>
+      <div class="finds" id="finds"></div>
+    </div>
+    <h2>Top Concerns</h2>
+    <div class="chips" id="chips"></div>
+    <h2 style="margin-bottom:4px">What We Recommend</h2>
+    <p class="sub">Based on your skin analysis</p>
+    <div id="recs"></div>
+    <div class="card end"><h2>That’s Your Skin Report!</h2><p class="sub">Questions about your results? Our team is happy to help.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn p" data-book="virtual" href="https://shop.beacons.ai/bossybrowz/ee36289e-7d68-4808-bc52-ef0537a1e8ab" target="_blank" rel="noopener">Virtual Consultation →</a><a class="btn" data-book href="https://www.bossybrowz.net" target="_blank" rel="noopener">Book Now →</a></div><p class="disc">Or visit <a href="https://www.bossybrowz.net" target="_blank" rel="noopener" style="color:var(--acc-text)">www.bossybrowz.net</a></p></div>
+    <p class="disc">AI-generated cosmetic estimate, not a medical diagnosis. It cannot assess moles, rashes or skin cancer. Please see a clinician about any changing, painful or unusual spot.</p>
+  </section>
+</main>
+<div class="bar-book" id="bookbar" hidden><a class="btn p" data-book href="https://www.bossybrowz.net" target="_blank" rel="noopener">📅 Book Now →</a></div>
+
+<script>
+/* ---------- Clinic settings: edit these for your own site ---------- */
+const CLINIC = {
+  name: "Smoove Skyn Report",
+  legalName: "Bossy Browz LLC",
+  emailjs: { publicKey: "", serviceId: "", templateId: "" },   // from your EmailJS account (see README-NETLIFY.md)
+  bookingUrl: "https://www.bossybrowz.net",   // main booking site
+  smsNumber: "+19515230344",         // your text-message number, e.g. "+15551234567" (shows the Text Us button)
+  virtualUrl: "https://shop.beacons.ai/bossybrowz/ee36289e-7d68-4808-bc52-ef0537a1e8ab",   // virtual consultation
+  captureLead: true,     // asks for name, email and phone before the scan
+  leadEndpoint: "/api/lead",   // your server route; receives JSON {name,email,phone} and later {email,scores,concerns}
+  scanEndpoint: "/api/skin-scan",   // served by server.js
+  treatments: [
+    {name:"Chemical Peel", icon:"drop", fits:["dark_spots","uneven_texture","acne","fine_lines"], desc:"A skin-resurfacing treatment that removes the top layers of skin to improve texture and tone."},
+    {name:"Microneedling", icon:"spark", fits:["fine_lines","large_pores","uneven_texture","dark_spots"], desc:"Fine needles create micro-injuries in the skin, stimulating collagen production."},
+    {name:"Dermaplaning", icon:"spark", fits:["uneven_texture","dryness","dark_spots"], desc:"Gentle exfoliation that removes dead skin and fine peach fuzz for a smoother, brighter surface."},
+    {name:"Microdermabrasion", icon:"spark", fits:["uneven_texture","large_pores","dark_spots"], desc:"Mechanical exfoliation that polishes away dull surface skin and refines texture."},
+    {name:"Nano Needling", icon:"spark", fits:["fine_lines","large_pores","dryness"], desc:"A gentler, surface-level form of needling that helps skincare products absorb."},
+    {name:"High Frequency", icon:"sun", fits:["acne","redness","large_pores"], desc:"A facial treatment that uses a light electrical current to help clear congestion and calm breakouts."},
+    {name:"HydraGlow Facial", icon:"drop", fits:["dryness","large_pores","acne","uneven_texture"], desc:"A deep-cleansing, hydrating facial that clears pores and leaves skin glowing."},
+    {name:"Superficial Peel", icon:"drop", fits:["dark_spots","uneven_texture","acne","redness"], desc:"A light peel with little downtime that brightens skin and evens tone."},
+    {name:"LED Light Therapy", icon:"sun", fits:["redness","acne","fine_lines"], desc:"Light therapy that calms inflammation, supports clearer skin and encourages renewal."},
+    {name:"Microcurrent", icon:"sun", fits:["fine_lines","dryness"], desc:"Low-level current that tones and lifts facial muscles for a firmer, refreshed look."}
+  ]
+};
+const ICONS = {
+  spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+  drop:'<path d="M9 4c2 3 4 5 4 8a4 4 0 0 1-8 0c0-3 2-5 4-8z"/><path d="M17 10c1.3 1.8 2.5 3 2.5 4.6a2.5 2.5 0 0 1-5 0c0-1.6 1.2-2.8 2.5-4.6z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M9 14l2 2 4-4"/>'
+};
+const METRICS = [["wrinkles","Wrinkles","#c9a24b"],["pores","Pores","#a67c1e"],["redness","Redness","#e0c068"],["moisture","Moisture","#8c8c8c"],["pigmentation","Pigmentation","#b08d3c"],["texture","Texture","#d9b95b"],["acne","Acne","#6f6f6f"]];
+const CONCERN_LABEL = {fine_lines:"Fine Lines",large_pores:"Large Pores",redness:"Redness",dark_spots:"Dark Spots",uneven_texture:"Uneven Texture",acne:"Acne",dryness:"Dryness"};
+const SCHEMA = '{"error":null,"summary":["para 1","para 2","para 3"],"metrics":{"wrinkles":{"score":0-100,"note":"1 sentence","regions":[{"area":"Left eye area","note":"Fine lines visible"}]},"pores":{},"redness":{},"moisture":{},"pigmentation":{},"texture":{},"acne":{}},"concerns":["fine_lines|large_pores|redness|dark_spots|uneven_texture|acne|dryness"],"findings":{"pores":{"forehead":0,"left_cheek":0,"right_cheek":0},"wrinkles":{"deep":0,"shallow":0,"most_visible":"between brows"},"pigmentation":{"score":0-100},"dark_circles":{"type":"Pigmented|Vascular|Structural|None"},"hydration":{"severity":0-5,"percent_of_face":0-100}}}';
+const PROMPT = "You are a cosmetic skin analysis assistant for an aesthetics clinic. Study this selfie and report only visible, cosmetic characteristics. Never diagnose disease and never assess moles or lesions. If there is no clear face, or the photo is too dark or blurry, return {\"error\":\"short reason\"}. Otherwise return ONLY JSON shaped like: " + SCHEMA + ". Scores are 0-100 where higher means clearer or healthier skin. Fill all 7 metrics, each with a 1-sentence note and 1-3 regions (for example Nose, Left cheek, Right cheek, Forehead, Chin, Left eye area). Write a 3-paragraph encouraging, realistic summary, and pick 2-5 concerns from the allowed list. Also fill findings with careful visual estimates: pores are counts of visibly enlarged pores per region, wrinkles are counts of deep and shallow lines, pigmentation score is 0-100 where higher means more even tone, dark circle type is one of Pigmented, Vascular, Structural or None, and hydration severity is 0-5 where higher means drier, with the percent of the face affected. Be accurate for all skin tones and do not exaggerate.";
+
+const $ = id => document.getElementById(id);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const clamp = n => Math.max(0, Math.min(100, Math.round(+n || 0)));
+let blob = null;
+const samplePromise = (async () => { try { return (await window.claude?.use("sample")) || null; } catch (e) { return null; } })();
+$("cn").textContent = CLINIC.name;
+const CONSENT_TEXT = "I agree to receive text messages and emails from " + CLINIC.legalName + " about my skin report, appointments and offers. Message frequency varies. Message and data rates may apply. Reply STOP to opt out. Consent is not a condition of purchase.";
+$("ctext").textContent = CONSENT_TEXT;
+$("lead").hidden = !CLINIC.captureLead;
+
+function toast(t) { const d = el("div", "toast", t); document.body.appendChild(d); setTimeout(() => d.remove(), 3800); }
+function bookHref(kind) { return kind === "virtual" ? (CLINIC.virtualUrl || CLINIC.bookingUrl) : CLINIC.bookingUrl; }
+document.querySelectorAll("[data-book]").forEach(a => { a.setAttribute("href", bookHref(a.dataset.book)); });
+
+function shrink(file, max = 1024) {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => { const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(b => b ? res(b) : rej(new Error("Could not read that image.")), "image/jpeg", .85); };
+    img.onerror = () => rej(new Error("Could not read that image."));
+    img.src = URL.createObjectURL(file);
+  });
+}
+$("file").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { blob = await shrink(f); $("prev").src = URL.createObjectURL(blob); $("prev").hidden = false; $("ph").hidden = true; $("go").disabled = false; $("msg").replaceChildren(); }
+  catch (err) { $("msg").replaceChildren(el("div", "err", err.message)); }
+};
+$("newscan").onclick = () => {
+  blob = null; $("file").value = ""; $("prev").hidden = true; $("ph").hidden = false; $("go").disabled = true;
+  stopScan(); $("gate").hidden = true; $("res").hidden = true; $("start").hidden = false; $("newscan").hidden = true; $("bookbar").hidden = true; scrollTo(0, 0);
+};
+
+function toDataUrl(b) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(new Error("Could not read that image.")); r.readAsDataURL(b); }); }
+
+async function analyze() {
+  const sample = await samplePromise;
+  if (sample) {
+    const lim = await sample.limits().catch(() => null);
+    if (!lim || !lim.images) throw Object.assign(new Error("Image analysis isn’t available in this view."), { code: "images_unavailable" });
+    return await sample.json(PROMPT, { images: [blob], modelTier: "default", cache: false });
+  }
+  if (CLINIC.scanEndpoint) {
+    let r;
+    try {
+      r = await fetch(CLINIC.scanEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ image: await toDataUrl(blob) }) });
+    } catch (e) { throw new Error("Can’t reach the scan server. Start it with “node server.js” and open the page from http://localhost:3000."); }
+    const data = await r.json().catch(() => null);
+    if (!r.ok) throw new Error(data?.error || "The scan server returned an error.");
+    return data;
+  }
+  throw new Error("No scan service is connected. Open this page inside Claude, or set CLINIC.scanEndpoint.");
+}
+const ERR_COPY = {
+  not_granted: "Permission was declined, so the scan couldn’t run. Tap Analyze again and choose Allow.",
+  images_unavailable: "This view can’t send photos to Claude. Open the page in the Claude app or on claude.ai.",
+  image_rejected: "That photo couldn’t be used. Try a different JPEG or PNG.",
+  rate_limited: "Too many scans or your usage limit was reached. Try again in a bit.",
+  invalid_json: "The analysis came back unreadable. Tap Analyze again.",
+  refused: "That photo couldn’t be analyzed. Try a clear, front-facing selfie.",
+  empty_completion: "No result came back. Tap Analyze again.",
+  session_expired: "Your session expired. Sign in again and retry.",
+  sampling_disabled: "Claude isn’t available for this account.",
+  upstream_error: "The connection dropped. Tap Analyze again."
+};
+
+function sendEmailJS(d) {
+  const c = CLINIC.emailjs;
+  if (!CLINIC.captureLead || !c || !c.publicKey || !c.serviceId || !c.templateId || !window.emailjs) return;
+  const scores = METRICS.map(([k, l]) => l + " " + clamp(d.metrics?.[k]?.score)).join(", ");
+  window.emailjs.send(c.serviceId, c.templateId, {
+    name: $("ln").value.trim(), email: $("le").value.trim(), phone: $("lp").value.trim(),
+    scan_code: scanCode, scores, concerns: (d.concerns || []).map(x => CONCERN_LABEL[x] || x).join(", "),
+    california_resident: "Yes", opted_in: "Yes", opt_in_time: new Date().toISOString()
+  }, { publicKey: c.publicKey }).catch(() => {});
+}
+const band = s => s >= 70 ? ["Good", "good"] : s >= 60 ? ["Fair", "fair"] : ["Needs care", "low"];
+function ring(score, color, label) {
+  const c = 2 * Math.PI * 42, w = el("div", "ring");
+  w.innerHTML = '<svg viewBox="0 0 100 100" role="img" aria-label="' + label + ' ' + score + '"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="8"/><circle cx="50" cy="50" r="42" fill="none" stroke="' + color + '" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + (c * score / 100) + ' ' + c + '" transform="rotate(-90 50 50)"/><text x="50" y="59" text-anchor="middle">' + score + '</text></svg>';
+  w.appendChild(el("div", "", label)); return w;
+}
+
+function render(d) {
+  ["rings","det","chips","recs","sum"].forEach(i => $(i).replaceChildren());
+  METRICS.slice(0, 6).forEach(([k, l, col]) => $("rings").appendChild(ring(clamp(d.metrics?.[k]?.score), col, l)));
+  (Array.isArray(d.summary) ? d.summary : [d.summary || ""]).forEach(p => $("sum").appendChild(el("p", "", p)));
+  METRICS.forEach(([k, l, col]) => {
+    const m = d.metrics?.[k] || {}, s = clamp(m.score), [bt, bc] = band(s), w = el("div", "m");
+    const h = el("div", "mh"), dot = el("span", "d"); dot.style.background = col;
+    h.append(dot, el("span", "", l), el("span", "tag " + bc, bt), el("span", "s", s));
+    const bar = el("div", "bar"), i = el("i"); i.style.width = s + "%"; i.style.background = col; bar.appendChild(i);
+    w.append(h, bar, el("p", "", m.note || ""));
+    if (m.regions?.length) { const rg = el("div", "reg"); m.regions.forEach(x => { const sp = el("span"); sp.append(el("b", "", (x.area || "") + " "), document.createTextNode(x.note || "")); rg.appendChild(sp); }); w.appendChild(rg); }
+    $("det").appendChild(w);
+  });
+  const cons = (d.concerns || []).filter(c => CONCERN_LABEL[c]);
+  cons.forEach(c => $("chips").appendChild(el("span", "", CONCERN_LABEL[c])));
+  const rec = (icon, title, target, desc, label, first, kind) => {
+    const c = el("div", "card rec" + (first ? " first" : "")), ic = el("div", "ic");
+    ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[icon] + '</svg>';
+    const b = el("div"); b.appendChild(el("h3", "", title));
+    if (target) b.appendChild(el("p", "t", target));
+    b.appendChild(el("p", "", desc));
+    const btn = el("a", "btn sm" + (first ? " p" : ""), "📅 " + label); btn.dataset.book = kind || ""; btn.setAttribute("href", bookHref(kind)); btn.setAttribute("target", "_blank"); btn.setAttribute("rel", "noopener");
+    b.appendChild(btn); c.append(ic, b); $("recs").appendChild(c);
+  };
+  const names = cons.map(c => CONCERN_LABEL[c].toLowerCase());
+  rec("cal", "Free Consultation", "", "Your scan identified " + (names.length ? names.join(", ") : "a few areas") + " as areas to focus on. A consultation lets a skincare expert review your results in person and build a treatment plan tailored to your skin.", "Book Virtual Consultation", true, "virtual");
+  CLINIC.treatments.map(t => ({ t, hit: t.fits.filter(f => cons.includes(f)) })).filter(x => x.hit.length)
+    .sort((a, b) => b.hit.length - a.hit.length).slice(0, 3)
+    .forEach(({ t, hit }) => rec(t.icon, t.name, "Targets " + hit.map(h => CONCERN_LABEL[h].toLowerCase()).join(" and ") + " identified in your scan.", t.desc, "Book This Treatment", false));
+}
+
+const MODES = [["Mapping texture", 0], ["Measuring pigmentation", 1], ["Reading redness", 2]];
+let scanTimer = null, scanCode = "", lastData = null;
+
+function buildOverlays(img) {
+  const W = 300, H = Math.max(1, Math.round(img.naturalHeight / img.naturalWidth * W));
+  const mk = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
+  const full = mk(W, H), fx = full.getContext("2d"); fx.drawImage(img, 0, 0, W, H);
+  const small = mk(Math.max(1, Math.round(W / 10)), Math.max(1, Math.round(H / 10))), sx = small.getContext("2d");
+  sx.imageSmoothingEnabled = true; sx.drawImage(full, 0, 0, small.width, small.height);
+  const soft = mk(W, H), ox = soft.getContext("2d"); ox.imageSmoothingEnabled = true; ox.drawImage(small, 0, 0, W, H);
+  const A = fx.getImageData(0, 0, W, H).data, B = ox.getImageData(0, 0, W, H).data;
+  const gray = mk(W, H), gx = gray.getContext("2d"), G = gx.createImageData(W, H);
+  const layers = [0, 1, 2].map(() => { const c = mk(W, H); return { c, d: c.getContext("2d").createImageData(W, H) }; });
+  const cl = (v, m) => Math.max(0, Math.min(m, v));
+  for (let i = 0; i < W * H; i++) {
+    const k = i * 4, r = A[k], g = A[k + 1], b = A[k + 2], sr = B[k], sg = B[k + 1], sb = B[k + 2];
+    const lum = .299 * r + .587 * g + .114 * b, sl = .299 * sr + .587 * sg + .114 * sb, gv = lum * .45 + 135;
+    G.data[k] = G.data[k + 1] = G.data[k + 2] = gv; G.data[k + 3] = 255;
+    const t = layers[0].d.data; t[k] = 120; t[k + 1] = 110; t[k + 2] = 255; t[k + 3] = cl((Math.abs(lum - sl) - 5) * 14, 220);
+    const p = layers[1].d.data; p[k] = 140; p[k + 1] = 85; p[k + 2] = 45; p[k + 3] = cl((sl - lum - 4) * 16, 230);
+    const q = layers[2].d.data; q[k] = 235; q[k + 1] = 55; q[k + 2] = 105; q[k + 3] = cl((sr - (sg + sb) / 2 - 18) * 7, 200);
+  }
+  gx.putImageData(G, 0, 0);
+  layers.forEach(l => l.c.getContext("2d").putImageData(l.d, 0, 0));
+  return { W, H, gray, layers: layers.map(l => l.c) };
+}
+
+function startScan() {
+  const img = $("rimg"), cv = $("scan");
+  const run = () => {
+    let o; try { o = buildOverlays(img); } catch (e) { return; }
+    cv.width = o.W; cv.height = o.H; const cx = cv.getContext("2d"); let i = 0;
+    const draw = () => { const [label, idx] = MODES[i % MODES.length]; cx.clearRect(0, 0, o.W, o.H); cx.drawImage(o.gray, 0, 0); cx.drawImage(o.layers[idx], 0, 0); $("scanlbl").textContent = label + "…"; i++; };
+    draw(); clearInterval(scanTimer); scanTimer = setInterval(draw, 1500);
+  };
+  if (img.complete && img.naturalWidth) run(); else img.onload = run;
+}
+function stopScan() { clearInterval(scanTimer); scanTimer = null; }
+
+function showGate() {
+  const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; scanCode = "SS_" + Array.from({ length: 5 }, () => abc[Math.floor(Math.random() * abc.length)]).join("");
+  $("code").textContent = scanCode;
+  const tb = $("textbtn"), hasSms = !!CLINIC.smsNumber;
+  tb.hidden = !hasSms; $("texthint").hidden = !hasSms;
+  $("smsfb").hidden = !hasSms; $("copied").textContent = "";
+  if (hasSms) {
+    const msg = "Hi! My " + CLINIC.name + " scan code is " + scanCode + ". Please send my results.";
+    tb.setAttribute("href", "sms:" + CLINIC.smsNumber + "?&body=" + encodeURIComponent(msg));
+    const dg = CLINIC.smsNumber.replace(/\D/g, "");
+    $("smsnum").textContent = dg.length === 11 && dg[0] === "1" ? "(" + dg.slice(1, 4) + ") " + dg.slice(4, 7) + "-" + dg.slice(7) : CLINIC.smsNumber;
+    $("smsmsg").textContent = msg;
+  }
+  $("skip").className = hasSms ? "linkbtn" : "btn p"; $("skip").textContent = hasSms ? "Skip and view results in browser instead" : "View my results →";
+  $("start").hidden = true; $("gate").hidden = false; scrollTo(0, 0); startScan();
+}
+function showResults() {
+  stopScan(); $("gate").hidden = true; $("res").hidden = false; $("newscan").hidden = false; $("bookbar").hidden = false; scrollTo(0, 0);
+}
+$("skip").onclick = showResults;
+$("copymsg").onclick = async () => {
+  try { await navigator.clipboard.writeText($("smsmsg").textContent); $("copied").textContent = "Copied"; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents($("smsmsg")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); $("copied").textContent = "Message selected, copy it"; }
+};
+
+
+const DC_COPY = {
+  pigmented: "Caused by melanin pooling. Responds to brightening and pigment treatments.",
+  vascular: "Caused by visible blood vessels under thin skin. Responds to brightening and circulation-focused care.",
+  structural: "Caused by shadowing from the shape of the under-eye area. Responds to volume-focused care.",
+  none: "No notable dark circles seen in this photo."
+};
+function renderFindings(d) {
+  const f = d.findings, box = $("finds"); box.replaceChildren();
+  $("fsec").hidden = !f;
+  if (!f) return;
+  const num = v => Math.max(0, Math.round(+v || 0));
+  const tile = (label, color, big, small) => { const c = el("div", "fc"), h = el("div", "fh"), dot = el("span", "d"); dot.style.background = color; h.append(dot, el("span", "", label)); c.append(h, el("div", "fv", String(big)), el("p", "", small)); box.appendChild(c); };
+  if (f.pores) { const p = f.pores, a = num(p.forehead), b = num(p.left_cheek), c = num(p.right_cheek); tile("Enlarged pores", "#a67c1e", a + b + c, a + " forehead · " + b + " L cheek · " + c + " R cheek"); }
+  if (f.wrinkles) { const w = f.wrinkles, dp = num(w.deep), sh = num(w.shallow); tile("Wrinkle inventory", "#c9a24b", dp + "+" + sh, dp + " deep · " + sh + " shallow" + (w.most_visible ? " · most visible at " + String(w.most_visible).toLowerCase() : "")); }
+  if (f.pigmentation) tile("Pigmentation", "#b08d3c", clamp(f.pigmentation.score), "tone evenness · higher is more even");
+  if (f.dark_circles) { const t = String(f.dark_circles.type || "None"); tile("Dark circle type", "#8c8c8c", t, DC_COPY[t.toLowerCase()] || ""); }
+  if (f.hydration) tile("Hydration", "#6f6f6f", Math.min(5, num(f.hydration.severity)), "dryness severity (0 to 5) · " + clamp(f.hydration.percent_of_face) + "% of face");
+}
+
+$("go").onclick = async () => {
+  if (!blob) return;
+  if (CLINIC.captureLead) {
+    const bad = !$("ln").value.trim() ? "Enter your name to see your report."
+      : !/^\S+@\S+\.\S+$/.test($("le").value.trim()) ? "Enter a valid email to see your report."
+      : $("lp").value.replace(/\D/g, "").length < 7 ? "Enter a valid phone number to see your report."
+      : !$("lr").checked ? "This scanner is for California residents 18 or older. Check the box to confirm."
+      : !$("lc").checked ? "Check the box to agree to receive your results and messages." : "";
+    if (bad) { $("msg").replaceChildren(el("div", "err", bad)); return; }
+    if (CLINIC.leadEndpoint) fetch(CLINIC.leadEndpoint, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: $("ln").value.trim(), email: $("le").value.trim(), phone: $("lp").value.trim(), consent: true, californiaResident: true, consentText: CONSENT_TEXT, consentTime: new Date().toISOString() }) }).catch(() => {});
+  }
+  $("go").disabled = true;
+  const sp = el("span", "spin"); $("msg").replaceChildren(sp, document.createTextNode("Analyzing your skin…"));
+  try {
+    const d = await analyze();
+    if (!d || d.error) throw new Error(d?.error || "Couldn’t read the photo. Try better lighting.");
+    $("rimg").src = $("prev").src; render(d); renderFindings(d); lastData = d; $("msg").replaceChildren(); showGate(); sendEmailJS(d);
+    if (CLINIC.captureLead && CLINIC.leadEndpoint) fetch(CLINIC.leadEndpoint, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: $("le").value.trim(), code: scanCode, scores: Object.fromEntries(METRICS.map(([k]) => [k, clamp(d.metrics?.[k]?.score)])), concerns: d.concerns }) }).catch(() => {});
+  } catch (err) {
+    $("msg").replaceChildren(el("div", "err", ERR_COPY[err.code] || err.message || "Something went wrong. Tap Analyze again."));
+  } finally { $("go").disabled = false; }
+};
+</script>
+</body>
+</html>
