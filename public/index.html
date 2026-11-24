@@ -162,7 +162,7 @@ input[type=text],input[type=email],input[type=tel]{font:inherit;padding:12px 14p
     <h2 style="margin-bottom:4px">What We Recommend</h2>
     <p class="sub">Based on your skin analysis</p>
     <div id="recs"></div>
-    <div class="card end"><h2>That’s Your Skin Report!</h2><p class="sub">Questions about your results? Our team is happy to help.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn p" data-book="virtual" href="https://shop.beacons.ai/bossybrowz/ee36289e-7d68-4808-bc52-ef0537a1e8ab" target="_blank" rel="noopener">Virtual Consultation →</a><a class="btn" data-book href="https://www.bossybrowz.net" target="_blank" rel="noopener">Book Now →</a></div><p class="disc">Or visit <a href="https://www.bossybrowz.net" target="_blank" rel="noopener" style="color:var(--acc-text)">www.bossybrowz.net</a></p></div>
+    <div class="card end"><h2>That’s Your Skin Report!</h2><p class="sub">Questions about your results? Our team is happy to help.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn p" data-book="virtual" href="https://bossybrowz.net/shop/ee36289e-7d68-4808-bc52-ef0537a1e8ab" target="_blank" rel="noopener">Virtual Consultation →</a><a class="btn" data-book href="https://www.bossybrowz.net" target="_blank" rel="noopener">Book Now →</a></div><p class="disc">Or visit <a href="https://www.bossybrowz.net" target="_blank" rel="noopener" style="color:var(--acc-text)">www.bossybrowz.net</a></p></div>
     <p class="disc">AI-generated cosmetic estimate, not a medical diagnosis. It cannot assess moles, rashes or skin cancer. Please see a clinician about any changing, painful or unusual spot.</p>
   </section>
 </main>
@@ -176,7 +176,7 @@ const CLINIC = {
   emailjs: { publicKey: "", serviceId: "", templateId: "" },   // from your EmailJS account (see README-NETLIFY.md)
   bookingUrl: "https://www.bossybrowz.net",   // main booking site
   smsNumber: "+19515230344",         // your text-message number, e.g. "+15551234567" (shows the Text Us button)
-  virtualUrl: "https://shop.beacons.ai/bossybrowz/ee36289e-7d68-4808-bc52-ef0537a1e8ab",   // virtual consultation
+  virtualUrl: "https://bossybrowz.net/shop/ee36289e-7d68-4808-bc52-ef0537a1e8ab",   // virtual consultation
   captureLead: true,     // asks for name, email and phone before the scan
   leadEndpoint: "/api/lead",   // your server route; receives JSON {name,email,phone} and later {email,scores,concerns}
   scanEndpoint: "/api/skin-scan",   // served by server.js
