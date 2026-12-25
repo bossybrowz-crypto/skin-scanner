@@ -2,7 +2,7 @@
 
 ## What is in this folder
 - `public/` the page, privacy policy and terms
-- `netlify/functions/skin-scan.js` runs the scan with the Anthropic API
+- `netlify/functions/skin-scan.mjs` runs the scan with the Anthropic API
 - `netlify/functions/lead.js` sends each lead to your Google Sheet
 - `netlify.toml` connects `/api/skin-scan`, `/api/lead`, `/privacy` and `/terms`
 - `google-sheet-script.gs` the Sheet script (same as before)
